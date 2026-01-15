@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  webtop:
+    image: linuxserver/webtop:ubuntu-xfce-824a4465-ls171
+    container_name: webtop_ubuntu_xfce
+    ports:
+      - "3000:3000"
+      - "3001:3001"   # Adjust port if needed (default webtop port)
+    volumes:
+      - webtop_data:/config  # Persist config/data
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Moscow
+    restart: unless-stopped
